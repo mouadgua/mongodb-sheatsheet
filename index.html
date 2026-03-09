@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB | La Bible Absolue (Toutes les fonctions)</title>
+    <style>
+        :root {
+            --bg-color: #0f172a; --card-bg: #1e293b; --text-main: #cbd5e1;
+            --text-title: #f8fafc; --accent: #f59e0b; --code-bg: #0b1120;
+            --result-bg: #172033; --border-color: #334155; 
+            --tag-admin: #ef4444; --tag-crud: #3b82f6; --tag-agg: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding: 2rem; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; margin-bottom: 2rem; position: sticky; top: 0; background: var(--bg-color); z-index: 100; }
+        h1 { color: var(--text-title); font-size: 2.2rem; }
+        h1 span { color: var(--accent); }
+        
+        button#langToggle {
+            background-color: var(--accent); color: #000; border: none; padding: 10px 20px;
+            border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s ease;
+        }
+        button#langToggle:hover { background-color: #d97706; color: #fff; }
+
+        .db-context { background-color: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--accent); padding: 1.5rem; margin-bottom: 2rem; border-radius: 0 8px 8px 0; }
+        .container { display: flex; flex-direction: column; gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 1.5rem; }
+        .card { background-color: var(--card-bg); border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.2); border: 1px solid var(--border-color); }
+        
+        h2 { color: var(--text-title); margin-bottom: 1rem; font-size: 1.4rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; display: flex; align-items: center; gap: 10px; }
+        .badge { padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; color: #fff; font-weight: bold; text-transform: uppercase; }
+        .bg-admin { background-color: var(--tag-admin); }
+        .bg-crud { background-color: var(--tag-crud); }
+        .bg-agg { background-color: var(--tag-agg); }
+        
+        pre { background-color: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; margin-bottom: 1rem; color: #e2e8f0; font-family: 'Courier New', Courier, monospace; font-size: 0.95rem; }
+        .result { background-color: var(--result-bg); border-left: 3px solid var(--accent); color: #fcd34d; }
+        .result::before { content: "Output :\A"; color: var(--accent); font-weight: bold; }
+        .explanation { margin-bottom: 1rem; font-style: italic; color: #94a3b8; }
+        
+        .section-title { text-align: center; margin: 3rem 0 1rem 0; color: var(--accent); font-size: 2rem; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>La Bible <span>Mongo</span>DB</h1>
+            <p class="translatable" data-fr="Absolument toutes les fonctions du cours, classées et expliquées." data-dar="Gaa3 les fonctions dyal l'cours, mrettbin w mchrou7in mn A htal Z.">Absolument toutes les fonctions du cours, classées et expliquées.</p>
+        </div>
+        <button id="langToggle">Darija / Franco 🇲🇦</button>
+    </header>
+
+    <div class="container">
+        
+        <div class="db-context">
+            <h2 class="translatable" data-fr="📌 Data de référence : agence_web" data-dar="📌 Data li ghan khedmo biha : agence_web">📌 Data de référence : agence_web</h2>
+            <pre><code>// Collection : employes
+[
+  { "_id": 1, "nom": "Mouad", "role": "Full Stack", "salaire": 8000, "skills": ["Node", "React"], "projets": 15 },
+  { "_id": 2, "nom": "Amina", "role": "Front-End", "salaire": 6500, "skills": ["Vue", "CSS"], "projets": 8 },
+  { "_id": 3, "nom": "Youssef", "role": "Back-End", "salaire": 7500, "skills": ["Node", "Mongo"], "projets": 12 }
+]</code></pre>
+        </div>
+
+        <h1 class="section-title">I. Base & Collections</h1>
+        <div class="grid-2">
+            <div class="card">
+                <h2><span class="badge bg-admin">Admin</span> show / use</h2>
+                <p class="explanation translatable" data-fr="Naviguer et lister les bases de données." data-dar="Kat chouf w kat dkhl l les bases de données.">Naviguer et lister les bases de données.</p>
+                <pre><code>show dbs        // Liste toutes les bases
+use agence_web  // Crée ou se connecte à la base
+show collections // Liste les tables (collections)</code></pre>
+            </div>
+            <div class="card">
+                <h2><span class="badge bg-admin">Admin</span> create / drop</h2>
+                <p class="explanation translatable" data-fr="Créer ou supprimer les structures." data-dar="Kat sawb wla kat msse7 les structures.">Créer ou supprimer les structures.</p>
+                <pre><code>db.createCollection("clients") // Force la création
+db.clients.drop()              // Supprime la collection
+db.dropDatabase()              // Détruit toute la base !</code></pre>
+            </div>
+        </div>
+
+        <h1 class="section-title">II. Le CRUD Général</h1>
+        
+        <div class="grid-2">
+            <div class="card">
+                <h2><span class="badge bg-crud">Create</span> insertOne() & insertMany()</h2>
+                <p class="explanation translatable" data-fr="Insérer de nouveaux documents." data-dar="Kat zide des documents jdad f l'collection.">Insérer de nouveaux documents.</p>
+                <pre><code>db.employes.insertMany([
+  { nom: "Sara", role: "DevOps", salaire: 9000 }
+])</code></pre>
+            </div>
+
+            <div class="card">
+                <h2><span class="badge bg-crud">Read</span> find() & findOne()</h2>
+                <p class="explanation translatable" data-fr="Rechercher des documents avec des conditions." data-dar="Kat 9elleb 3la des documents b des conditions.">Rechercher des documents avec des conditions.</p>
+                <pre><code>// Les devs qui touchent plus de 7000
+db.employes.find({ salaire: { $gt: 7000 } })</code></pre>
+            </div>
+
+            <div class="card">
+                <h2><span class="badge bg-crud">Update</span> updateOne() & updateMany()</h2>
+                <p class="explanation translatable" data-fr="Modifier des documents existants (nécessite les opérateurs comme $set)." data-dar="Kat beddel data li kayna (khassek tkhdem b $set).">Modifier des documents existants (nécessite les opérateurs comme $set).</p>
+                <pre><code>db.employes.updateMany(
+  { role: "Full Stack" },
+  { $inc: { salaire: 500 } } // Augmente le salaire de 500
+)</code></pre>
+            </div>
+
+            <div class="card">
+                <h2><span class="badge bg-crud">Delete</span> deleteOne() & deleteMany()</h2>
+                <p class="explanation translatable" data-fr="Supprimer définitivement des documents." data-dar="Kat msse7 les documents b mara.">Supprimer définitivement des documents.</p>
+                <pre><code>// Vire tous ceux qui ont moins de 5 projets
+db.employes.deleteMany({ projets: { $lt: 5 } })</code></pre>
+            </div>
+        </div>
+
+        <h1 class="section-title">III. Filtres & Curseurs</h1>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2><span class="badge bg-crud">Opérateurs</span> Comparaison & Logique</h2>
+                <p class="explanation translatable" data-fr="Pour construire la clause (WHERE)." data-dar="Bach tsawb les conditions dyalek (WHERE).">Pour construire la clause (WHERE).</p>
+                <pre><code>$eq / $ne  // Égal / Différent
+$gt / $gte // Plus grand / Plus grand ou égal
+$lt / $lte // Plus petit / Plus petit ou égal
+$in / $nin // Présent dans un tableau (ex: $in: ["React", "Vue"])
+$and / $or // Opérateurs logiques
+$exists    // Vérifie si la colonne existe { telephone: { $exists: true } }</code></pre>
+            </div>
+
+            <div class="card">
+                <h2><span class="badge bg-crud">Curseurs</span> sort(), limit(), skip(), countDocuments()</h2>
+                <p class="explanation translatable" data-fr="Méthodes à attacher après un find() pour formater le résultat." data-dar="Des méthodes kat lesse9hom mor l'find() bach tgerer l'affichage.">Méthodes à attacher après un find() pour formater le résultat.</p>
+                <pre><code>db.employes.find()
+  .sort({ salaire: -1 }) // Trie du plus riche au moins riche
+  .skip(10)              // Ignore les 10 premiers (Pagination)
+  .limit(5)              // N'affiche que 5 résultats max
+
+db.employes.countDocuments({ role: "Back-End" }) // Compte le total</code></pre>
+            </div>
+        </div>
+
+        <h1 class="section-title">IV. L'Agrégation (Le Cours)</h1>
+        
+        <div class="db-context">
+            <p class="translatable" data-fr="Toutes les fonctions ci-dessous sont les opérateurs d'accumulation tirés de ton support officiel. Elles s'utilisent dans l'étape <code>$group</code>." data-dar="Gaa3 had les fonctions homa li kaynin f l'cours dyalek. Kan khedmo bihom weste l'étape <code>$group</code>.">Toutes les fonctions ci-dessous sont les opérateurs d'accumulation tirés de ton support officiel. Elles s'utilisent dans l'étape <code>$group</code>.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2><span class="badge bg-agg">$sum</span> et <span class="badge bg-agg">$avg</span></h2>
+                <p class="explanation translatable" data-fr="Calcule la somme et la moyenne pour chaque groupe." data-dar="Kay 7seb l'mejmou3 w l'moyenne l kola groupe.">Calcule la somme et la moyenne pour chaque groupe.</p>
+                <pre><code>{
+  $group: {
+    _id: "$role",
+    totalProjets: { $sum: "$projets" },
+    salaireMoyen: { $avg: "$salaire" }
+  }
+}</code></pre>
+            </div>
+
+            <div class="card">
+                <h2><span class="badge bg-agg">$min</span> et <span class="badge bg-agg">$max</span></h2>
+                <p class="explanation translatable" data-fr="Retourne la valeur la plus petite et la plus grande du groupe." data-dar="Kay jib akber w asgher valeur f l'groupe.">Retourne la valeur la plus petite et la plus grande du groupe.</p>
+                <pre><code>{
+  $group: {
+    _id: "$role",
+    salaireMax: { $max: "$salaire" },
+    salaireMin: { $min: "$salaire" }
+  }
+}</code></pre>
+            </div>
+
+            <div class="card">
+                <h2><span class="badge bg-agg">$first</span> et <span class="badge bg-agg">$last</span></h2>
+                <p class="explanation translatable" data-fr="Retourne la valeur du premier et du dernier document du groupe (nécessite $sort avant)." data-dar="Kay jib la valeur mn l'document lewel wla le5er f l'groupe.">Retourne la valeur du premier et du dernier document du groupe (nécessite $sort avant).</p>
+                <pre><code>{
+  $group: {
+    _id: "$role",
+    meilleurDev: { $first: "$nom" },
+    pireDev: { $last: "$nom" }
+  }
+}</code></pre>
+            </div>
+
+            <div class="card">
+                <h2><span class="badge bg-agg">$push</span> et <span class="badge bg-agg">$addToSet</span></h2>
+                <p class="explanation translatable" data-fr="Insère les valeurs dans un tableau. $push garde les doublons, $addToSet les élimine." data-dar="Kay zido les valeurs f tableau. $push kay khli les doublons, $addToSet la.">Insère les valeurs dans un tableau. $push garde les doublons, $addToSet les élimine.</p>
+                <pre><code>{
+  $group: {
+    _id: "Tous les skills de l'agence",
+    skillsBruts: { $push: "$skills" },
+    skillsPropres: { $addToSet: "$skills" }
+  }
+}</code></pre>
+            </div>
+        </div>
+
+        <h1 class="section-title">V. La Master Requête (Examen)</h1>
+
+        <div class="card" style="border-color: var(--accent);">
+            <h2>🔥 L'Ultime Pipeline (Mix de toutes les notions)</h2>
+            <p class="explanation translatable" data-fr="Objectif : Prendre les devs ayant plus de 10 projets, lister tous leurs skills uniques, calculer leur masse salariale et identifier le meilleur salaire, le tout trié par masse salariale." data-dar="L'hadaf : Nakhdo les devs li 3ndhom kktar mn 10 projets, njem3o les skills dyalhom bla doublons, n7esbo ch7al d flous kay tkhlso kamlin w chkon akbar salaire, w nrtbo kolchi.">Objectif : Prendre les devs ayant plus de 10 projets, lister tous leurs skills uniques, calculer leur masse salariale et identifier le meilleur salaire, le tout trié par masse salariale.</p>
+            
+            <pre><code>db.employes.aggregate([
+  // 1. Filtrer (Le WHERE global)
+  { $match: { projets: { $gt: 10 } } },
+  
+  // 2. Dérouler les tableaux de skills pour pouvoir les analyser
+  { $unwind: "$skills" },
+  
+  // 3. Grouper par Rôle et appliquer TOUTES les fonctions d'agrégation
+  {
+    $group: {
+      _id: "$role",
+      masseSalariale: { $sum: "$salaire" },            // Somme
+      salaireMax: { $max: "$salaire" },                // Max
+      competencesRequises: { $addToSet: "$skills" },   // Set sans doublon
+      listeDevs: { $push: "$nom" }                     // Liste brute
+    }
+  },
+  
+  // 4. Formater l'affichage (Le SELECT)
+  {
+    $project: {
+      _id: 0, // Cache l'ID technique
+      Departement: "$_id", // Renomme la colonne
+      "Budget Salaires": "$masseSalariale",
+      "Plafond": "$salaireMax",
+      "Outils": "$competencesRequises",
+      "Equipe": "$listeDevs"
+    }
+  },
+  
+  // 5. Trier par budget (ORDER BY)
+  { $sort: { "Budget Salaires": -1 } }
+])</code></pre>
+            <pre class="result"><code>[
+  {
+    "Departement": "Full Stack",
+    "Budget Salaires": 16000, // Le salaire (8000) a été compté 2 fois à cause du $unwind des 2 skills !
+    "Plafond": 8000,
+    "Outils": ["React", "Node"],
+    "Equipe": ["Mouad", "Mouad"]
+  },
+  {
+    "Departement": "Back-End",
+    "Budget Salaires": 15000,
+    "Plafond": 7500,
+    "Outils": ["Mongo", "Node"],
+    "Equipe": ["Youssef", "Youssef"]
+  }
+]</code></pre>
+        <p class="translatable" style="margin-top: 15px; color: #ef4444; font-weight: bold;" data-fr="⚠️ Piège d'examen visible ici : Le $unwind a dupliqué les lignes avant le $group, faussant le $sum ! Il faut toujours faire les calculs mathématiques AVANT de dérouler les tableaux." data-dar="⚠️ Piège dyal l'examen hna : l' $unwind dbl les lignes 9bel l' $group, lli kherbe9 l7ssab d $sum ! Dima dir l7ssab dyalek 9BEL ma tfrtk les tableaux.">⚠️ Piège d'examen visible ici : Le $unwind a dupliqué les lignes avant le $group, faussant le $sum ! Il faut toujours faire les calculs mathématiques AVANT de dérouler les tableaux.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let currentLang = 'fr';
+        const langBtn = document.getElementById('langToggle');
+        const elementsToTranslate = document.querySelectorAll('.translatable');
+
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'fr' ? 'dar' : 'fr';
+            elementsToTranslate.forEach(el => {
+                el.innerHTML = currentLang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-dar');
+            });
+        });
+    </script>
+</body>
+</html>
